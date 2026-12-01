@@ -167,10 +167,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* تخطيط الشاشة المقسمة ثلاثي العناصر للآيباد */
+    /* تخطيط الشاشة المقسمة للآيباد */
     .split-grid {
       display: grid;
-      grid-template-columns: 365px 1fr;
+      grid-template-columns: 370px 1fr;
       gap: 16px;
       align-items: stretch;
     }
@@ -209,7 +209,7 @@
     .camera-viewport {
       position: relative;
       width: 100%;
-      height: 220px;
+      height: 215px;
       background: #0F172A;
       border-radius: 14px;
       overflow: hidden;
@@ -262,7 +262,7 @@
       line-height: 1.6;
     }
 
-    /* رادار تحليل الذكاء الاصطناعي الحي للزوار */
+    /* رادار تحليل الذكاء الاصطناعي الحي */
     .ai-telemetry {
       background: #F8FAFC;
       border: 1px solid var(--border);
@@ -315,6 +315,51 @@
       text-align: left;
       font-weight: 700;
       color: var(--text-main);
+    }
+
+    /* وحدة المرآة العاطفية (تسجيل صوت العائلة) */
+    .voice-mirror-box {
+      background: var(--secondary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voice-mirror-info {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .btn-record {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-record.recording {
+      background: var(--danger);
+      animation: pulseRec 1s infinite;
+    }
+
+    @keyframes pulseRec {
+      0% { opacity: 1; }
+      50% { opacity: 0.65; }
+      100% { opacity: 1; }
     }
 
     .btn-group {
@@ -387,7 +432,7 @@
       padding: 12px;
     }
 
-    /* لوحة التشخيص وجدول الجرعات + بوابة إشعارات المرافق */
+    /* العمود الأيسر */
     .right-column-stack {
       display: flex;
       flex-direction: column;
@@ -484,6 +529,7 @@
       margin-bottom: 9px;
       display: none;
       align-items: center;
+      justify-content: space-between;
       gap: 9px;
     }
 
@@ -493,7 +539,13 @@
       color: var(--danger);
     }
 
-    /* صندوق إشعارات المرافق (الابن / الابنة / المسؤول) */
+    .alert-hesitation {
+      background: #EFF6FF;
+      border: 1.5px solid #93C5FD;
+      color: #1E40AF;
+    }
+
+    /* صندوق إشعارات المرافق */
     .caregiver-feed-card {
       background: #FFFFFF;
       border: 1.5px solid #CBD5E1;
@@ -534,7 +586,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 145px;
+      max-height: 140px;
       overflow-y: auto;
     }
 
@@ -568,6 +620,12 @@
       color: #991B1B;
     }
 
+    .notif-item.hesitation {
+      background: #EFF6FF;
+      border-right-color: #2563EB;
+      color: #1E40AF;
+    }
+
     .whatsapp-send-link {
       background: #FFFFFF;
       border: 1px solid currentColor;
@@ -578,6 +636,46 @@
       font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    /* شاشة تحدي الإنقاذ السريع للزوار (15 ثانية) */
+    .challenge-box {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .timer-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 6px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 2.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto;
+    }
+
+    .timer-ring.urgent {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .scenario-card {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.7;
     }
 
     /* جدول السجل */
@@ -665,7 +763,7 @@
       font-weight: 600;
     }
 
-    /* نافذة بطاقة بصمة البرّ الرقمية للزائر */
+    /* نافذة بطاقة بصمة البرّ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -728,21 +826,22 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: center;
-      gap: 12px;
-      padding: 8px 14px;
+      gap: 10px;
+      padding: 8px 12px;
       z-index: 100;
       box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.05);
+      flex-wrap: wrap;
     }
 
     .tab-btn {
       background: transparent;
       border: none;
       border-radius: 12px;
-      padding: 8px 18px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.94rem;
+      gap: 7px;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-sub);
       cursor: pointer;
@@ -804,10 +903,10 @@
   </header>
 
   <main class="main-wrapper">
-    <!-- الشاشة 1: الفاحص الذكي -->
+    <!-- الشاشة 1: الفاحص الذكي + المرآة العاطفية + إشعارات المرافق -->
     <section id="view-scanner" class="view-section active">
       <div class="split-grid">
-        <!-- العمود الأيمن: العدسة الذكية ورادار الثقة -->
+        <!-- العمود الأيمن: العدسة الذكية + مسجل صوت العائلة -->
         <div class="card">
           <div class="card-header">
             <h2>
@@ -825,7 +924,18 @@
             <div class="scan-frame"></div>
           </div>
 
-          <!-- 1. مقياس رؤية الذكاء الاصطناعي الحي (AI Confidence Radar) -->
+          <!-- ميزة 1: المرآة العاطفية (تسجيل رسالة صوتية حقيقية بصوت العائلة/الزائر) -->
+          <div class="voice-mirror-box">
+            <div class="voice-mirror-info" id="voice-mirror-status">
+              المرآة العاطفية: سجّل رسالة 5 ثوانٍ لتنطلق عند مسح الدواء
+            </div>
+            <button class="btn-record" id="record-btn" onclick="recordFamilyVoice()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              <span id="record-btn-text">تسجيل صوتي</span>
+            </button>
+          </div>
+
+          <!-- رادار تحليل الذكاء الاصطناعي الحي -->
           <div class="ai-telemetry">
             <div class="telemetry-title">
               <span>مقياس «رؤية الذكاء الاصطناعي» الحي</span>
@@ -864,7 +974,7 @@
           </div>
         </div>
 
-        <!-- العمود الأيسر: التشخيص + بوابة إشعارات المرافق المباشرة -->
+        <!-- العمود الأيسر: التشخيص + كاشف التردد + بوابة إشعارات المرافق -->
         <div class="right-column-stack">
           <div class="card">
             <div class="card-header">
@@ -875,8 +985,16 @@
               <span style="font-size: 0.82rem; color: var(--text-sub);">دقة التعرّف: <strong id="confidence-badge" style="color: var(--primary);">—</strong></span>
             </div>
 
+            <!-- ميزة 2: تنبيه كاشف التردد والحيرة الاستباقي -->
+            <div class="alert-box alert-hesitation" id="hesitation-alert">
+              <div>
+                <strong>مساعد الطمأنينة الذكي (رُصد تردد لأكثر من 7 ثوانٍ):</strong>
+                <div style="font-weight: 500; margin-top: 2px;">لا تقلق، سجلّك يؤكد أنك لم تأخذ هذه الجرعة بعد. هل تود تأكيد أخذها أو الاتصال بالابن منصور؟</div>
+              </div>
+              <a href="tel:997" class="whatsapp-send-link" style="background:#2563EB; color:#FFFFFF; border:none;">اتصال بالابن</a>
+            </div>
+
             <div class="alert-box alert-danger" id="double-dose-alert">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               <span>تنبيه سلامة: تم توثيق هذه الجرعة مسبقاً. يُمنع تكرار الدواء في نفس الفترة.</span>
             </div>
 
@@ -900,20 +1018,17 @@
             </div>
 
             <div class="instruction-box" id="med-instruction">
-              <strong>آلية العمل:</strong> يترجم النظام فطرة برّ الوالدين إلى رعاية ذكية؛ يتعرف بصرياً على الدواء، يقرأ التعليمات صوتياً، ويُرسل إشعاراً فورياً للابن أو الابنة بحالة الالتزام.
+              <strong>آلية العمل:</strong> يترجم النظام فطرة برّ الوالدين إلى رعاية ذكية؛ يتعرف بصرياً على الدواء، يدمج صوت العائلة الدافئ مع التعليمات الطبية، ويُرسل إشعاراً فورياً للمسؤول بحالة الالتزام.
             </div>
 
-            <!-- أزرار التفاعل الكبيرة -->
             <div class="btn-group" id="action-controls" style="display: none;">
               <button class="btn btn-voice" onclick="speakCurrent()">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                 استماع للتعليمات
               </button>
               <button class="btn btn-confirm" id="confirm-btn" onclick="confirmDose('ontime')">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
                 تأكيد الأخذ (في الموعد)
               </button>
-              <button class="btn btn-late" onclick="confirmDose('late')" title="محاكاة للزوار عند تأخر الجرعة">
+              <button class="btn btn-late" onclick="confirmDose('late')">
                 تأكيد (وقت متأخر)
               </button>
               <button class="btn btn-visitor-card" onclick="openVisitorModal()">
@@ -922,7 +1037,7 @@
             </div>
           </div>
 
-          <!-- خانة إشعارات المرافق المباشرة (الابن / الابنة / المسؤول) -->
+          <!-- بوابة إشعارات المرافق المباشرة (الابن / الابنة / المسؤول) -->
           <div class="caregiver-feed-card">
             <div class="caregiver-header">
               <div class="caregiver-title">
@@ -939,7 +1054,7 @@
                 <div>
                   <strong>النظام متصل بجوال المسؤول (الابن / منصور)</strong>
                   <div style="font-size: 0.8rem; color: var(--text-sub); margin-top: 2px;">
-                    بانتظار توثيق الجرعة لإرسال إشعار فوري (في الموعد / متأخر / لم يُؤخذ)
+                    يُرسل إشعار فوري عند أخذ الدواء في الموعد، أو متأخراً، أو عند تجاوز الموعد وحالة التردد
                   </div>
                 </div>
                 <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">مُفعّل</span>
@@ -950,14 +1065,40 @@
       </div>
     </section>
 
-    <!-- الشاشة 2: السجل الدوائي وسجل إشعارات المرافق -->
+    <!-- الشاشة 2 (ميزة 3): تحدي الإنقاذ السريع للزوار (15 ثانية) -->
+    <section id="view-challenge" class="view-section">
+      <div class="card challenge-box">
+        <div class="card-header" style="justify-content: center;">
+          <h2>تحدي المعرض التفاعلي: أنقذ الموقف في 15 ثانية</h2>
+        </div>
+        <p style="color: var(--text-sub); font-size: 0.95rem;">
+          اختبر سرعة الذكاء الاصطناعي: اقرأ الحالة الطارئة ثم ارفع عبوة الدواء الصحيحة (أو بطاقة الطوارئ) أمام الكاميرا قبل انتهاء الوقت!
+        </p>
+
+        <div class="timer-ring" id="challenge-timer">15</div>
+
+        <div class="scenario-card" id="challenge-scenario-text">
+          اضغط على زر «بدء التحدي الآن» لعرض حالة طبية عشوائية واختبار استجابة العدسة الذكية
+        </div>
+
+        <div id="challenge-result-banner" style="display: none; padding: 14px; border-radius: 12px; font-weight: 700; margin-bottom: 14px;"></div>
+
+        <div class="btn-group" style="justify-content: center;">
+          <button class="btn btn-primary" style="max-width: 280px;" onclick="startVisitorChallenge()">
+            بدء التحدي الآن
+          </button>
+          <button class="btn btn-outline" onclick="switchView('scanner')">
+            العودة لشاشة الكاميرا
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشاشة 3: السجل الدوائي وسجل إشعارات المرافق -->
     <section id="view-schedule" class="view-section">
       <div class="card">
         <div class="card-header">
-          <h2>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            الجدول الدوائي وحالة الإشعارات المرسلة للمسؤول
-          </h2>
+          <h2>الجدول الدوائي وحالة الإشعارات المرسلة للمسؤول</h2>
           <button class="btn btn-outline" style="padding: 8px 14px; font-size: 0.88rem;" onclick="resetAllDoses()">
             تصفير السجل لزائر جديد
           </button>
@@ -1002,7 +1143,7 @@
       </div>
     </section>
 
-    <!-- الشاشة 3: وحدة الطوارئ -->
+    <!-- الشاشة 4: وحدة الطوارئ -->
     <section id="view-emergency" class="view-section">
       <div class="emergency-grid">
         <div class="sos-trigger-card">
@@ -1023,7 +1164,7 @@
           <a href="tel:997" class="contact-row">
             <div>
               <div style="font-size: 1.02rem;">المرافق الأول (الابن / منصور)</div>
-              <div style="font-size: 0.84rem; color: var(--text-sub);">يستلم إشعارات الالتزام الدوائي تلقائياً</div>
+              <div style="font-size: 0.84rem; color: var(--text-sub);">يستلم إشعارات الالتزام الدوائي وحالات التردد</div>
             </div>
             <span style="color: var(--primary); font-weight: 700;">اتصال مباشر ←</span>
           </a>
@@ -1046,7 +1187,7 @@
     </section>
   </main>
 
-  <!-- 2. نافذة بطاقة «بصمة البرّ» الرقمية للزائر -->
+  <!-- نافذة بطاقة «بصمة البرّ» الرقمية للزائر -->
   <div class="modal-backdrop" id="visitor-modal">
     <div class="visitor-certificate">
       <div class="cert-header">
@@ -1087,15 +1228,15 @@
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-bar">
     <button class="tab-btn active" id="tab-scanner" onclick="switchView('scanner')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       <span>الفاحص الذكي وإشعارات المرافق</span>
     </button>
+    <button class="tab-btn" id="tab-challenge" onclick="switchView('challenge')">
+      <span>تحدي 15 ثانية للزوار</span>
+    </button>
     <button class="tab-btn" id="tab-schedule" onclick="switchView('schedule')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>سجل الجرعات والالتزام</span>
     </button>
     <button class="tab-btn danger-tab" id="tab-emergency" onclick="switchView('emergency')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <span>وحدة الطوارئ</span>
     </button>
   </nav>
@@ -1112,6 +1253,21 @@
     let sosLock = false;
     let seniorSimActive = false;
     let firstNotificationCleared = false;
+
+    // متغيرات المرآة العاطفية (تسجيل صوت العائلة)
+    let recordedAudioUrl = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+
+    // متغيرات كاشف التردد الاستباقي (7 ثوانٍ)
+    let hesitationTimer = null;
+    let hesitationTriggeredFor = "";
+
+    // متغيرات تحدي 15 ثانية للزوار
+    let challengeActive = false;
+    let challengeTarget = "";
+    let challengeInterval = null;
+    let challengeTimeLeft = 15;
 
     const doseRegistry = {
       morning: { taken: false, status: "wait", time: "" },
@@ -1166,7 +1322,55 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // 3. تفعيل وضع محاكاة ضعف النظر لكبار السن
+    // تسجيل رسالة صوتية حقيقية بصوت العائلة / الزائر (5 ثوانٍ)
+    async function recordFamilyVoice() {
+      const btn = document.getElementById('record-btn');
+      const btnText = document.getElementById('record-btn-text');
+      const statusText = document.getElementById('voice-mirror-status');
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = e => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          recordedAudioUrl = URL.createObjectURL(blob);
+          btn.classList.remove('recording');
+          btnText.innerText = "إعادة التسجيل";
+          statusText.innerText = "✅ تم حفظ رسالة العائلة! ستنطلق تلقائياً عند مسح الدواء";
+          stream.getTracks().forEach(t => t.stop());
+        };
+
+        mediaRecorder.start();
+        btn.classList.add('recording');
+        btnText.innerText = "جاري التسجيل (5ث)...";
+        statusText.innerText = "تحدث الآن برسالة اطمئنان دافئة لوالديك...";
+
+        setTimeout(() => {
+          if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+          }
+        }, 5000);
+      } catch (err) {
+        alert("يرجى السماح للمتصفح باستخدام الميكروفون لتسجيل رسالة العائلة الصوتية.");
+      }
+    }
+
+    function playVoiceWithInstructions(instructionText) {
+      if (recordedAudioUrl) {
+        const familyAudio = new Audio(recordedAudioUrl);
+        familyAudio.onended = () => speakText(instructionText);
+        familyAudio.play().catch(() => speakText(instructionText));
+      } else {
+        speakText(instructionText);
+      }
+    }
+
     function toggleSeniorVision() {
       seniorSimActive = !seniorSimActive;
       const vp = document.getElementById('camera-viewport');
@@ -1209,7 +1413,7 @@
         if (webcam) await webcam.stop();
 
         const flip = (facingMode === "user");
-        webcam = new tmImage.Webcam(365, 220, flip);
+        webcam = new tmImage.Webcam(370, 215, flip);
         await webcam.setup({ facingMode: facingMode });
         await webcam.play();
 
@@ -1252,7 +1456,6 @@
         const cls = predictions[i].className.trim().toLowerCase();
         const pct = Math.round(predictions[i].probability * 100);
 
-        // تحديث رادار الذكاء الاصطناعي الحي
         const bar = document.getElementById('bar-' + cls);
         const val = document.getElementById('val-' + cls);
         if (bar && val) {
@@ -1268,6 +1471,12 @@
 
       if (topProb >= 0.85) {
         currentAccuracy = Math.round(topProb * 100);
+
+        // التحقق من تحدي 15 ثانية للزوار إذا كان نشطاً
+        if (challengeActive && topClass === challengeTarget) {
+          completeVisitorChallenge(true);
+        }
+
         if (topClass === "help" && !sosLock) {
           triggerSOS();
           return;
@@ -1279,6 +1488,7 @@
     }
 
     function renderMedication(key) {
+      const isNewDetection = (currentKey !== key);
       currentKey = key;
       const med = medications[key];
 
@@ -1304,6 +1514,8 @@
       const confirmBtn = document.getElementById('confirm-btn');
 
       if (doseRegistry[key].taken) {
+        clearTimeout(hesitationTimer);
+        document.getElementById('hesitation-alert').style.display = "none";
         doubleAlert.style.display = "flex";
         confirmBtn.innerText = "تم التوثيق (" + doseRegistry[key].time + ")";
         confirmBtn.classList.add("completed");
@@ -1314,19 +1526,41 @@
         }
       } else {
         doubleAlert.style.display = "none";
-        confirmBtn.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> تأكيد الأخذ (في الموعد)';
+        confirmBtn.innerText = "تأكيد الأخذ (في الموعد)";
         confirmBtn.classList.remove("completed");
 
         if (lastSpokenKey !== key) {
-          speakText(med.speech);
+          playVoiceWithInstructions(med.speech);
           lastSpokenKey = key;
+        }
+
+        // ميزة 2: تشغيل مؤقت كاشف التردد (7 ثوانٍ) إذا لم يؤكد الجرعة
+        if (isNewDetection && hesitationTriggeredFor !== key) {
+          clearTimeout(hesitationTimer);
+          document.getElementById('hesitation-alert').style.display = "none";
+          hesitationTimer = setTimeout(() => {
+            if (!doseRegistry[key].taken && currentKey === key) {
+              hesitationTriggeredFor = key;
+              document.getElementById('hesitation-alert').style.display = "flex";
+              speakText("هل تشعر بالحيرة؟ سجلّك يوضح أنك لم تأخذ الجرعة بعد، يمكنك أخذها الآن أو الاتصال بالابن منصور.");
+              pushCaregiverNotification(
+                "hesitation",
+                "تنبيه استباقي للمرافق (حالة تردد):",
+                `رُصد تردد المستفيد أمام (${med.shortName}) لأكثر من 7 ثوانٍ دون تأكيد الأخذ.`,
+                `تنبيه من تطبيق عين البرّ: الوالد يمسك علبة (${med.shortName}) منذ لحظات ويبدو متردداً، يُنصح بالتواصل معه للاطمئنان.`
+              );
+            }
+          }, 7000);
         }
       }
     }
 
-    // تأكيد أخذ الجرعة وإرسال إشعار فوري للمسؤول (في الموعد أو متأخر)
+    // تأكيد أخذ الجرعة وإرسال إشعار فوري للمسؤول
     function confirmDose(timingType) {
       if (!currentKey) return;
+      clearTimeout(hesitationTimer);
+      document.getElementById('hesitation-alert').style.display = "none";
+
       const med = medications[currentKey];
       const nowStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
 
@@ -1362,7 +1596,6 @@
       renderMedication(currentKey);
     }
 
-    // محاكاة تنبيه عدم أخذ الدواء وتجاوز الموعد للزوار
     function simulateMissedDose() {
       const targetKey = currentKey || "morning";
       const med = medications[targetKey];
@@ -1383,7 +1616,6 @@
       speakText("تنبيه للمرافق. لم يتم أخذ الدواء وتجاوز الموعد المحدد.");
     }
 
-    // إضافة الإشعار الحي إلى بوابة المرافق مع رابط إرسال واتساب
     function pushCaregiverNotification(type, title, body, waMessage) {
       const stream = document.getElementById('notification-stream');
       if (!firstNotificationCleared) {
@@ -1404,7 +1636,69 @@
       stream.prepend(item);
     }
 
-    // 2. بطاقة «بصمة البرّ» الرقمية للزائر
+    // ميزة 3: تحدي 15 ثانية للزوار في المعرض
+    const scenarios = [
+      { target: "morning", text: "الساعة الآن 08:15 صباحاً بعد وجبة الفطور والوالد يبحث عن المسكن الصباحي.. ارفع علبة (دواء الصباح) أمام الكاميرا خلال 15 ثانية!" },
+      { target: "afternoon", text: "حان موعد الغداء في تمام الساعة 01:30 ظهراً.. ارفع علبة (دواء الظهر) أمام الكاميرا خلال 15 ثانية!" },
+      { target: "evening", text: "الساعة الآن 07:00 مساءً وموعد المضاد الحيوي.. ارفع علبة (دواء المساء) أمام الكاميرا خلال 15 ثانية!" },
+      { target: "help", text: "حالة طارئة! يشعر المستفيد بدوخة مفاجئة.. ارفع (بطاقة الطوارئ) أمام الكاميرا لطلب النجدة خلال 15 ثانية!" }
+    ];
+
+    function startVisitorChallenge() {
+      if (!isRunning) {
+        alert("يرجى تشغيل الكاميرا الذكية أولاً من تبويب (الفاحص الذكي) لبدء التحدي!");
+        switchView('scanner');
+        return;
+      }
+
+      const chosen = scenarios[Math.floor(Math.random() * scenarios.length)];
+      challengeTarget = chosen.target;
+      challengeActive = true;
+      challengeTimeLeft = 15;
+
+      const timerEl = document.getElementById('challenge-timer');
+      const bannerEl = document.getElementById('challenge-result-banner');
+      timerEl.innerText = challengeTimeLeft;
+      timerEl.classList.remove('urgent');
+      bannerEl.style.display = "none";
+      document.getElementById('challenge-scenario-text').innerText = chosen.text;
+      speakText(chosen.text);
+
+      clearInterval(challengeInterval);
+      challengeInterval = setInterval(() => {
+        challengeTimeLeft--;
+        timerEl.innerText = challengeTimeLeft;
+        if (challengeTimeLeft <= 5) timerEl.classList.add('urgent');
+
+        if (challengeTimeLeft <= 0) {
+          completeVisitorChallenge(false);
+        }
+      }, 1000);
+    }
+
+    function completeVisitorChallenge(success) {
+      challengeActive = false;
+      clearInterval(challengeInterval);
+      switchView('challenge');
+
+      const bannerEl = document.getElementById('challenge-result-banner');
+      bannerEl.style.display = "block";
+
+      if (success) {
+        const timeUsed = 15 - challengeTimeLeft;
+        bannerEl.style.background = "#D1FAE5";
+        bannerEl.style.color = "#065F46";
+        bannerEl.innerText = `أحسنت! استجابة ذكية ناجحة خلال ${timeUsed} ثوانٍ فقط بدقة ${currentAccuracy}% — أنت مرافق ذكي معتمد!`;
+        speakText("أحسنت! استجابة ناجحة وسريعة.");
+      } else {
+        bannerEl.style.background = "#FEE2E2";
+        bannerEl.style.color = "#991B1B";
+        bannerEl.innerText = "انتهى الوقت! جرّب التحدي مرة أخرى وارفع العبوة الصحيحة أمام العدسة.";
+        speakText("انتهى الوقت، حاول مرة أخرى.");
+      }
+    }
+
+    // بطاقة «بصمة البرّ» الرقمية للزائر
     function openVisitorModal() {
       const nowStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
       const medLabel = currentKey ? medications[currentKey].shortName : "فحص دوائي ذكي";
@@ -1436,14 +1730,16 @@
         document.getElementById('table-notif-' + k).innerText = "—";
       });
       lastSpokenKey = "";
+      hesitationTriggeredFor = "";
       document.getElementById('double-dose-alert').style.display = "none";
+      document.getElementById('hesitation-alert').style.display = "none";
       if (currentKey) renderMedication(currentKey);
       alert("تمت إعادة ضبط السجل الصحي بنجاح.");
     }
 
     function speakCurrent() {
       if (currentKey && medications[currentKey]) {
-        speakText(medications[currentKey].speech);
+        playVoiceWithInstructions(medications[currentKey].speech);
       }
     }
 
