@@ -364,4 +364,396 @@
     }
 
     .nav-item.active {
-      color: #0
+      color: #0f4c81;
+      background: #e0f2fe;
+    }
+
+    .nav-item.sos-nav.active, .nav-item.sos-nav {
+      color: #dc2626;
+    }
+
+    .nav-icon {
+      font-size: 1.5rem;
+    }
+
+    /* نافذة تنبيه الطوارئ المنبثقة */
+    .sos-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(185, 28, 28, 0.96);
+      color: white;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .sos-overlay.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>👁️ عَـيْـنُ البِـرّ</h1>
+    <p>رفيقك الذكي للرعاية والاطمئنان</p>
+  </header>
+
+  <div class="container">
+    <!-- الشاشة 1: الفاحص الذكي بالكاميرا -->
+    <section id="screen-scanner" class="screen active">
+      <div class="scanner-card">
+        <div class="camera-box" id="camera-box">
+          <div class="camera-placeholder" id="camera-placeholder">
+            اضغط على <strong>«تشغيل الكاميرا»</strong> ثم ارفع علبة الدواء أمام الآيباد ليتعرف عليها الذكاء الاصطناعي فوراً
+          </div>
+        </div>
+        <div class="controls-row">
+          <button class="btn btn-primary" id="start-btn" onclick="initCamera()">📷 تشغيل الكاميرا</button>
+          <button class="btn btn-secondary" id="flip-btn" onclick="flipCamera()" style="display:none;">🔄 قلب الكاميرا</button>
+        </div>
+      </div>
+
+      <!-- بطاقة النتيجة -->
+      <div class="result-card" id="result-card">
+        <div class="result-header">
+          <div class="avatar-badge" id="result-avatar">🤖</div>
+          <div>
+            <div class="med-title" id="result-title">بانتظار علبة الدواء...</div>
+            <div class="med-time" id="result-time">وجّه الكاميرا نحو العلبة أو بطاقة الطوارئ</div>
+          </div>
+        </div>
+
+        <div class="warning-box" id="double-dose-warning">
+          ⚠️ تنبيه أمان: لقد أخذت هذه الجرعة مسبقاً! لا تأخذها مرة أخرى حفاظاً على صحتك.
+        </div>
+
+        <div class="family-note" id="result-note">
+          «الذكاء الاصطناعي في خدمة برّ الوالدين: يتعرف على الدواء ويقرأ التعليمات بصوت حنون وواضح.»
+        </div>
+
+        <div class="action-buttons" id="result-actions" style="display:none;">
+          <button class="btn btn-speak" onclick="speakCurrent()">🔊 اقرأ لي التعليمات</button>
+          <button class="btn btn-take" id="take-btn" onclick="confirmDose()">✅ أخذتُ دوائي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشاشة 2: جدول الجرعات اليومي -->
+    <section id="screen-schedule" class="screen">
+      <h2 style="margin-bottom: 14px; font-size: 1.5rem;">📋 جدول أدوية اليوم</h2>
+
+      <div class="schedule-item morning">
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 900; color: #0284c7;">☀️ دواء الصباح</div>
+          <div style="font-size: 1.05rem; color: #475569; margin-top: 4px;">الساعة 08:00 صباحاً — بعد الفطور</div>
+        </div>
+        <span class="status-pill status-pending" id="status-morning">لم يُؤخذ</span>
+      </div>
+
+      <div class="schedule-item afternoon">
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 900; color: #059669;">🌤️ دواء الظهر</div>
+          <div style="font-size: 1.05rem; color: #475569; margin-top: 4px;">الساعة 02:00 ظهراً — قبل الغداء</div>
+        </div>
+        <span class="status-pill status-pending" id="status-afternoon">لم يُؤخذ</span>
+      </div>
+
+      <div class="schedule-item evening">
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 900; color: #d97706;">🌙 دواء المساء</div>
+          <div style="font-size: 1.05rem; color: #475569; margin-top: 4px;">الساعة 08:00 مساءً — مع العشاء</div>
+        </div>
+        <span class="status-pill status-pending" id="status-evening">لم يُؤخذ</span>
+      </div>
+
+      <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" onclick="resetDoses()">🔄 إعادة ضبط الجرعات (لتجربة زائر جديد)</button>
+    </section>
+
+    <!-- الشاشة 3: الطوارئ والاتصال السريع -->
+    <section id="screen-emergency" class="screen">
+      <div class="emergency-card">
+        <h2 style="font-size: 1.6rem; color: #b91c1c;">🚨 نداء الاستغاثة السريع</h2>
+        <p style="font-size: 1.1rem; color: #7f1d1d; margin-top: 6px;">اضغط الزر الأحمر أو ارفع بطاقة الطوارئ أمام الكاميرا</p>
+
+        <button class="sos-big-btn" onclick="triggerSOS()">
+          <span style="font-size: 2.6rem;">🆘</span>
+          <span>اطلب المساعدة</span>
+        </button>
+
+        <a href="tel:997" class="contact-btn">📞 اتصال سريع بالابن (منصور)</a>
+        <a href="tel:997" class="contact-btn">🚑 الاتصال بالإسعاف (997)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- شاشة تنبيه الطوارئ الكاملة -->
+  <div class="sos-overlay" id="sos-overlay">
+    <div style="font-size: 4.5rem; margin-bottom: 12px;">🚨</div>
+    <h1 style="font-size: 2.2rem; font-weight: 900;">تم تفعيل نداء الطوارئ!</h1>
+    <p style="font-size: 1.3rem; margin: 16px 0; line-height: 1.7;">
+      جاري إرسال إشعار عاجل وموقعك الحالي إلى عائلتك... ابقَ مرتاحاً في مكانك.
+    </p>
+    <button class="btn" style="background: white; color: #b91c1c; font-size: 1.3rem; padding: 16px 32px; margin-top: 16px;" onclick="closeSOS()">
+      إلغاء التنبيه والعودة
+    </button>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-scanner" onclick="switchTab('scanner')">
+      <span class="nav-icon">📷</span>
+      <span>الفاحص الذكي</span>
+    </button>
+    <button class="nav-item" id="nav-schedule" onclick="switchTab('schedule')">
+      <span class="nav-icon">💊</span>
+      <span>جدول الأدوية</span>
+    </button>
+    <button class="nav-item sos-nav" id="nav-emergency" onclick="switchTab('emergency')">
+      <span class="nav-icon">🚨</span>
+      <span>طوارئ</span>
+    </button>
+  </nav>
+
+  <script>
+    // رابط نموذج الذكاء الاصطناعي الخاص بكِ
+    const MODEL_URL = "https://teachablemachine.withgoogle.com/models/O180Ld7jQ/";
+
+    let model, webcam, maxPredictions;
+    let isRunning = false;
+    let facingMode = "environment"; // الكاميرا الخلفية للآيباد افتراضياً
+    let currentDetectedKey = null;
+    let lastSpokenKey = "";
+    let sosCooldown = false;
+
+    // حالة الجرعات لمنع التكرار (فاحص الأمان المزدوج)
+    const takenDoses = {
+      morning: false,
+      afternoon: false,
+      evening: false
+    };
+
+    // قاعدة بيانات الأدوية والرسائل العاطفية
+    const medData = {
+      morning: {
+        title: "دواء الصباح (بنادول)",
+        time: "الموعد: 08:00 صباحاً — حبتان بعد الفطور",
+        note: "«صباح الخير يا غالي، حان وقت دواء الصباح.. خذه عشان نطلع نتمشى العصر سوا!»",
+        speech: "هذا دواء الصباح. يؤخذ الساعة الثامنة صباحاً بعد الفطور. صباح الخير يا غالي.",
+        color: "#0284c7",
+        bg: "#e0f2fe",
+        avatar: "👦🏻"
+      },
+      afternoon: {
+        title: "دواء الظهر",
+        time: "الموعد: 02:00 ظهراً — حبة واحدة قبل الغداء",
+        note: "«الله يعطيك الصحة والعافية، لا تنسَ حبة الظهر قبل الغداء يا تاج راسنا.»",
+        speech: "هذا دواء الظهر. يؤخذ الساعة الثانية ظهراً قبل الغداء. الله يعطيك الصحة والعافية.",
+        color: "#059669",
+        bg: "#dcfce7",
+        avatar: "👧🏻"
+      },
+      evening: {
+        title: "دواء المساء",
+        time: "الموعد: 08:00 مساءً — حبة واحدة مع العشاء",
+        note: "«مساء النور والسرور، هذا دواء المساء مع العشاء.. نوم العوافي يا رب.»",
+        speech: "هذا دواء المساء. يؤخذ الساعة الثامنة مساءً مع العشاء. نوم العوافي يا رب.",
+        color: "#d97706",
+        bg: "#fef3c7",
+        avatar: "👨🏻"
+      }
+    };
+
+    // التنقل بين شاشات التطبيق
+    function switchTab(tabName) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('screen-' + tabName).classList.add('active');
+      document.getElementById('nav-' + tabName).classList.add('active');
+    }
+
+    // تشغيل الكاميرا ونموذج الذكاء الاصطناعي
+    async function initCamera() {
+      const startBtn = document.getElementById('start-btn');
+      startBtn.innerText = "⏳ جاري تحميل الذكاء الاصطناعي...";
+      startBtn.disabled = true;
+
+      try {
+        if (!model) {
+          const modelURL = MODEL_URL + "model.json";
+          const metadataURL = MODEL_URL + "metadata.json";
+          model = await tmImage.load(modelURL, metadataURL);
+          maxPredictions = model.getTotalClasses();
+        }
+
+        if (webcam) {
+          await webcam.stop();
+        }
+
+        // إعداد الكاميرا لتعمل على الآيباد واللابتوب بسلاسة
+        const flip = (facingMode === "user");
+        webcam = new tmImage.Webcam(340, 270, flip);
+        await webcam.setup({ facingMode: facingMode });
+        await webcam.play();
+
+        const box = document.getElementById('camera-box');
+        box.innerHTML = "";
+        box.appendChild(webcam.canvas);
+
+        document.getElementById('flip-btn').style.display = "inline-flex";
+        startBtn.innerText = "✅ الكاميرا تعمل الآن";
+        isRunning = true;
+        window.requestAnimationFrame(loop);
+      } catch (err) {
+        alert("تعذر فتح الكاميرا. تأكد من السماح للمتصفح باستخدام الكاميرا.");
+        startBtn.innerText = "📷 إعادة تشغيل الكاميرا";
+        startBtn.disabled = false;
+      }
+    }
+
+    // قلب الكاميرا بين الأمامية والخلفية في الآيباد
+    async function flipCamera() {
+      facingMode = (facingMode === "environment") ? "user" : "environment";
+      await initCamera();
+    }
+
+    async function loop() {
+      if (!isRunning) return;
+      webcam.update();
+      await predict();
+      window.requestAnimationFrame(loop);
+    }
+
+    // التنبؤ الفوري بالعلبة
+    async function predict() {
+      const prediction = await model.predict(webcam.canvas);
+      let highestProb = 0;
+      let bestClass = "";
+
+      for (let i = 0; i < maxPredictions; i++) {
+        if (prediction[i].probability > highestProb) {
+          highestProb = prediction[i].probability;
+          bestClass = prediction[i].className.trim().toLowerCase();
+        }
+      }
+
+      // التفاعل عند الوصول لثقة 85% فأكثر
+      if (highestProb >= 0.85) {
+        if (bestClass === "help" && !sosCooldown) {
+          triggerSOS();
+          return;
+        }
+
+        if (medData[bestClass]) {
+          displayMedicine(bestClass);
+        }
+      }
+    }
+
+    // عرض تفاصيل الدواء والمرآة العاطفية
+    function displayMedicine(key) {
+      currentDetectedKey = key;
+      const info = medData[key];
+      const card = document.getElementById('result-card');
+      const avatar = document.getElementById('result-avatar');
+      const warning = document.getElementById('double-dose-warning');
+      const takeBtn = document.getElementById('take-btn');
+
+      card.style.borderRightColor = info.color;
+      document.body.style.backgroundColor = info.bg;
+      avatar.innerText = info.avatar;
+      avatar.style.backgroundColor = info.bg;
+
+      document.getElementById('result-title').innerText = info.title;
+      document.getElementById('result-time').innerText = info.time;
+      document.getElementById('result-note').innerText = info.note;
+      document.getElementById('result-actions').style.display = "grid";
+
+      // فحص الأمان المزدوج (هل أُخذ الدواء مسبقاً؟)
+      if (takenDoses[key]) {
+        warning.style.display = "block";
+        takeBtn.innerText = "✔️ تم الأخذ مسبقاً";
+        takeBtn.classList.add("taken");
+        if (lastSpokenKey !== key + "_warn") {
+          speakText("تنبيه! لقد أخذت هذا الدواء قبل قليل. لا تأخذه مرة أخرى.");
+          lastSpokenKey = key + "_warn";
+        }
+      } else {
+        warning.style.display = "none";
+        takeBtn.innerText = "✅ أخذتُ دوائي";
+        takeBtn.classList.remove("taken");
+        if (lastSpokenKey !== key) {
+          speakText(info.speech);
+          lastSpokenKey = key;
+        }
+      }
+    }
+
+    // تأكيد أخذ الجرعة
+    function confirmDose() {
+      if (!currentDetectedKey || takenDoses[currentDetectedKey]) return;
+      takenDoses[currentDetectedKey] = true;
+
+      // تحديث الجدول اليومي
+      const pill = document.getElementById('status-' + currentDetectedKey);
+      if (pill) {
+        pill.innerText = "تم الأخذ ✅";
+        pill.className = "status-pill status-done";
+      }
+
+      speakText("أحسنت! تم تسجيل أخذ الجرعة بنجاح.");
+      displayMedicine(currentDetectedKey);
+    }
+
+    // إعادة ضبط الجرعات لزائر جديد في المعرض
+    function resetDoses() {
+      takenDoses.morning = false;
+      takenDoses.afternoon = false;
+      takenDoses.evening = false;
+      lastSpokenKey = "";
+
+      ['morning', 'afternoon', 'evening'].forEach(k => {
+        const pill = document.getElementById('status-' + k);
+        pill.innerText = "لم يُؤخذ";
+        pill.className = "status-pill status-pending";
+      });
+
+      document.getElementById('double-dose-warning').style.display = "none";
+      alert("تمت إعادة ضبط الجرعات بنجاح لتجربة زائر جديد!");
+    }
+
+    // النطق الصوتي العربي
+    function speakCurrent() {
+      if (currentDetectedKey && medData[currentDetectedKey]) {
+        speakText(medData[currentDetectedKey].speech);
+      }
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ar-SA';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // تفعيل نداء الطوارئ
+    function triggerSOS() {
+      sosCooldown = true;
+      document.getElementById('sos-overlay').classList.add('active');
+      speakText("تنبيه طوارئ! تم إرسال نداء استغاثة عاجل للعائلة.");
+    }
+
+    function closeSOS() {
+      document.getElementById('sos-overlay').classList.remove('active');
+      setTimeout(() => { sosCooldown = false; }, 4000);
+    }
+  </script>
+</body>
+</html>
