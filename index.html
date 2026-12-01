@@ -21,21 +21,20 @@
     :root {
       --bg-page: #F2F5F8;
       --surface: #FFFFFF;
-      --primary: #0B5E4E;       /* أخضر زمردي رسمي */
+      --primary: #0B5E4E;
       --primary-dark: #074237;
       --primary-soft: #E6F3F0;
-      --secondary: #0F3D5E;     /* أزرق كحلي صحي */
+      --secondary: #0F3D5E;
       --secondary-soft: #EBF2F7;
+      --accent: #B45309;
+      --accent-soft: #FEF3C7;
       --text-main: #111827;
       --text-sub: #4B5563;
       --border: #E2E8F0;
-      --warning-bg: #FFFBEB;
-      --warning-border: #F59E0B;
-      --warning-text: #92400E;
       --danger: #B91C1C;
       --danger-soft: #FEF2F2;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -52,19 +51,19 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 78px;
+      padding-bottom: 76px;
     }
 
     /* الشريط العلوي الرسمي */
     .top-bar {
       background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
       color: #FFFFFF;
-      padding: 14px 24px;
+      padding: 12px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 4px 16px rgba(11, 94, 78, 0.18);
     }
 
@@ -75,8 +74,8 @@
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -86,47 +85,71 @@
     }
 
     .brand-title h1 {
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       font-weight: 700;
       line-height: 1.2;
     }
 
     .brand-title span {
-      font-size: 0.85rem;
-      opacity: 0.88;
+      font-size: 0.8rem;
+      opacity: 0.9;
       display: block;
     }
 
-    /* بطاقة الهوية الصحية للمستفيد */
-    .beneficiary-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 14px;
-      padding: 8px 14px;
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 0.88rem;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .status-dot {
+    .sim-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .sim-toggle.active-sim {
+      background: #F59E0B;
+      color: #111827;
+      border-color: #FCD34D;
+    }
+
+    .beneficiary-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+
+    .status-dot {
       background: #10B981;
       color: #FFFFFF;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 99px;
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
     /* الحاوية الرئيسية */
     .main-wrapper {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 14px 18px;
       flex: 1;
     }
 
@@ -144,25 +167,23 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* تخطيط الشاشة المقسمة للآيباد (Split-Screen) */
+    /* تخطيط الشاشة المقسمة ثلاثي العناصر للآيباد */
     .split-grid {
       display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 18px;
+      grid-template-columns: 365px 1fr;
+      gap: 16px;
       align-items: stretch;
     }
 
-    @media (max-width: 880px) {
-      .split-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 920px) {
+      .split-grid { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
+      padding: 15px 17px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -170,13 +191,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
     .card-header h2 {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--secondary);
       display: flex;
@@ -184,11 +205,11 @@
       gap: 8px;
     }
 
-    /* منطقة الكاميرا وإطار المسح الطبي */
+    /* منطقة الكاميرا ومحاكاة الرؤية */
     .camera-viewport {
       position: relative;
       width: 100%;
-      height: 270px;
+      height: 220px;
       background: #0F172A;
       border-radius: 14px;
       overflow: hidden;
@@ -196,77 +217,133 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      transition: filter 0.35s ease;
+    }
+
+    .camera-viewport.senior-blur canvas {
+      filter: blur(5px) contrast(0.75) brightness(0.9);
     }
 
     .camera-viewport canvas {
       width: 100% !important;
       height: 100% !important;
       object-fit: cover;
+      transition: filter 0.35s ease;
     }
 
     .scan-frame {
       position: absolute;
-      inset: 22px;
-      border: 2px dashed rgba(16, 185, 129, 0.65);
+      inset: 16px;
+      border: 2px dashed rgba(16, 185, 129, 0.7);
       border-radius: 12px;
       pointer-events: none;
+    }
+
+    .sim-badge-overlay {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(180, 83, 9, 0.94);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: none;
+      z-index: 5;
     }
 
     .camera-empty-state {
       color: #CBD5E1;
       text-align: center;
-      padding: 20px;
-      font-size: 0.95rem;
+      padding: 16px;
+      font-size: 0.9rem;
       line-height: 1.6;
     }
 
-    .live-clock-bar {
-      background: var(--secondary-soft);
+    /* رادار تحليل الذكاء الاصطناعي الحي للزوار */
+    .ai-telemetry {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      color: var(--secondary);
-      font-weight: 600;
-      margin-bottom: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
     }
 
-    /* الأزرار الرسمية الواضحة */
+    .telemetry-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .prob-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.76rem;
+    }
+
+    .prob-label {
+      width: 76px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .prob-track {
+      flex: 1;
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .prob-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.15s ease;
+    }
+
+    .prob-val {
+      width: 34px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
     .btn-group {
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
       border: none;
-      border-radius: 12px;
-      padding: 13px 18px;
-      font-size: 1rem;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.18s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--primary);
       color: #FFFFFF;
       flex: 1;
       box-shadow: 0 4px 12px rgba(11, 94, 78, 0.22);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
     }
 
     .btn-outline {
@@ -280,16 +357,14 @@
       color: var(--secondary);
       border: 1.5px solid #BFDBFE;
       flex: 1;
-      padding: 15px;
-      font-size: 1.05rem;
+      padding: 12px;
     }
 
     .btn-confirm {
       background: var(--primary);
       color: #FFFFFF;
-      flex: 1.3;
-      padding: 15px;
-      font-size: 1.05rem;
+      flex: 1.2;
+      padding: 12px;
       box-shadow: 0 4px 14px rgba(11, 94, 78, 0.25);
     }
 
@@ -298,33 +373,47 @@
       box-shadow: none;
     }
 
-    /* لوحة التشخيص وجدول الجرعات التفصيلي */
-    .diagnosis-panel {
+    .btn-late {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1.5px solid #F59E0B;
+      padding: 12px;
+    }
+
+    .btn-visitor-card {
+      background: #F0FDF4;
+      color: #065F46;
+      border: 1.5px solid #6EE7B7;
+      padding: 12px;
+    }
+
+    /* لوحة التشخيص وجدول الجرعات + بوابة إشعارات المرافق */
+    .right-column-stack {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 14px;
     }
 
     .med-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       background: var(--primary-soft);
       border-right: 6px solid var(--primary);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 14px;
+      border-radius: 13px;
+      padding: 11px 15px;
+      margin-bottom: 10px;
     }
 
     .med-banner-info h3 {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .med-banner-info p {
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       color: var(--primary-dark);
       font-weight: 600;
       margin-top: 2px;
@@ -334,29 +423,25 @@
       background: #FFFFFF;
       color: var(--primary);
       border: 1px solid #A7F3D0;
-      padding: 6px 14px;
+      padding: 5px 11px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       white-space: nowrap;
     }
 
-    /* شبكة الفترات الزمنية للجرعات */
     .doses-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .dose-slot {
       background: #F8FAFC;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      border-radius: 11px;
+      padding: 9px 12px;
     }
 
     .dose-slot.active-slot {
@@ -365,16 +450,17 @@
     }
 
     .dose-slot-title {
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--secondary);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 2px;
     }
 
     .dose-slot-time {
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-sub);
     }
@@ -382,23 +468,23 @@
     .instruction-box {
       background: #F8FAFC;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 1rem;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
       color: var(--text-main);
-      line-height: 1.6;
-      margin-bottom: 14px;
+      line-height: 1.55;
+      margin-bottom: 10px;
     }
 
     .alert-box {
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.95rem;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       display: none;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .alert-danger {
@@ -407,13 +493,94 @@
       color: var(--danger);
     }
 
-    .alert-warning {
-      background: var(--warning-bg);
-      border: 1.5px solid var(--warning-border);
-      color: var(--warning-text);
+    /* صندوق إشعارات المرافق (الابن / الابنة / المسؤول) */
+    .caregiver-feed-card {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 13px 16px;
     }
 
-    /* جدول السجل والالتزام */
+    .caregiver-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .caregiver-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-missed-btn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notification-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 145px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      border-radius: 11px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      border-right: 5px solid #94A3B8;
+      background: #F8FAFC;
+    }
+
+    .notif-item.ontime {
+      background: #F0FDF4;
+      border-right-color: #10B981;
+      color: #065F46;
+    }
+
+    .notif-item.late {
+      background: #FFFBEB;
+      border-right-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .notif-item.missed {
+      background: #FEF2F2;
+      border-right-color: #DC2626;
+      color: #991B1B;
+    }
+
+    .whatsapp-send-link {
+      background: #FFFFFF;
+      border: 1px solid currentColor;
+      color: inherit;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* جدول السجل */
     .table-card {
       width: 100%;
       border-collapse: collapse;
@@ -422,9 +589,9 @@
 
     .table-card th, .table-card td {
       text-align: right;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .table-card th {
@@ -434,17 +601,19 @@
     }
 
     .badge-status {
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 99px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       display: inline-block;
     }
 
-    .badge-wait { background: #FEF3C7; color: #92400E; }
-    .badge-done { background: #D1FAE5; color: #065F46; }
+    .badge-wait { background: #E2E8F0; color: #334155; }
+    .badge-ontime { background: #D1FAE5; color: #065F46; }
+    .badge-late { background: #FEF3C7; color: #92400E; }
+    .badge-missed { background: #FEE2E2; color: #991B1B; }
 
-    /* شاشة الطوارئ الرسمية */
+    /* الطوارئ */
     .emergency-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -464,15 +633,15 @@
     }
 
     .sos-circle {
-      width: 150px;
-      height: 150px;
+      width: 145px;
+      height: 145px;
       border-radius: 50%;
       background: var(--danger);
       color: #FFFFFF;
       border: 6px solid #FECACA;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      margin: 16px auto;
+      margin: 14px auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -486,7 +655,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border: 1px solid var(--border);
       border-radius: 14px;
       margin-bottom: 10px;
@@ -496,7 +665,60 @@
       font-weight: 600;
     }
 
-    /* شريط التنقل السفلي الرسمي */
+    /* نافذة بطاقة بصمة البرّ الرقمية للزائر */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .visitor-certificate {
+      background: #FFFFFF;
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 2px solid #A7F3D0;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .cert-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .cert-body { padding: 18px 20px; }
+
+    .cert-input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      margin-bottom: 9px;
+      outline: none;
+    }
+
+    .cert-preview-box {
+      background: var(--primary-soft);
+      border: 1.5px dashed var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin: 8px 0 14px;
+    }
+
+    /* شريط التنقل السفلي */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -506,8 +728,8 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: center;
-      gap: 16px;
-      padding: 8px 16px;
+      gap: 12px;
+      padding: 8px 14px;
       z-index: 100;
       box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.05);
     }
@@ -516,15 +738,14 @@
       background: transparent;
       border: none;
       border-radius: 12px;
-      padding: 8px 22px;
+      padding: 8px 18px;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text-sub);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
@@ -532,15 +753,9 @@
       color: var(--primary);
     }
 
-    .tab-btn.danger-tab {
-      color: var(--danger);
-    }
+    .tab-btn.danger-tab { color: var(--danger); }
+    .tab-btn.danger-tab.active { background: var(--danger-soft); }
 
-    .tab-btn.danger-tab.active {
-      background: var(--danger-soft);
-    }
-
-    /* نافذة الطوارئ المنبثقة */
     .sos-modal {
       position: fixed;
       inset: 0;
@@ -555,9 +770,7 @@
       text-align: center;
     }
 
-    .sos-modal.active {
-      display: flex;
-    }
+    .sos-modal.active { display: flex; }
   </style>
 </head>
 <body>
@@ -566,60 +779,83 @@
   <header class="top-bar">
     <div class="brand-area">
       <div class="brand-logo">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           <path d="M9 12h6M12 9v6"/>
         </svg>
       </div>
       <div class="brand-title">
         <h1>عَـيْـنُ البِـرّ</h1>
-        <span>المنصة الذكية للرعاية الدوائية وسلامة كبار السن</span>
+        <span>معرض: الذكاء الطبيعي يقودنا إلى الذكاء الاصطناعي</span>
       </div>
     </div>
 
-    <div class="beneficiary-pill">
-      <div>
-        <div style="opacity: 0.8; font-size: 0.78rem;">المستفيد</div>
-        <div style="font-weight: 700;">الوالد / عبدالله محمد</div>
+    <div class="top-actions">
+      <button class="sim-toggle" id="sim-btn" onclick="toggleSeniorVision()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="sim-btn-text">محاكاة ضعف النظر لكبار السن</span>
+      </button>
+
+      <div class="beneficiary-pill">
+        <span>المستفيد: <strong>الوالد / عبدالله</strong></span>
+        <span class="status-dot">● متصل بالمرافق</span>
       </div>
-      <div style="width: 1px; height: 26px; background: rgba(255,255,255,0.25);"></div>
-      <div>
-        <div style="opacity: 0.8; font-size: 0.78rem;">فصيلة الدم</div>
-        <div style="font-weight: 700;">O+</div>
-      </div>
-      <span class="status-dot">● الحالة مستقرة</span>
     </div>
   </header>
 
   <main class="main-wrapper">
-    <!-- الشاشة 1: الفاحص الذكي (تخطيط مقسم للآيباد) -->
+    <!-- الشاشة 1: الفاحص الذكي -->
     <section id="view-scanner" class="view-section active">
       <div class="split-grid">
-        <!-- العمود الأيمن: وحدة المسح البصري -->
+        <!-- العمود الأيمن: العدسة الذكية ورادار الثقة -->
         <div class="card">
           <div class="card-header">
             <h2>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              وحدة التعرف البصري
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              العدسة الذكية وتحليل الرؤية
             </h2>
-            <span id="ai-state-label" style="font-size: 0.82rem; font-weight: 700; color: var(--primary);">جاهز للتشغيل</span>
+            <span id="live-clock" style="font-size: 0.84rem; font-weight: 700; color: var(--primary);">--:--</span>
           </div>
 
           <div class="camera-viewport" id="camera-viewport">
+            <span class="sim-badge-overlay" id="sim-badge">محاكاة ضعف النظر (الذكاء الاصطناعي يرى بوضوح)</span>
             <div class="camera-empty-state" id="camera-placeholder">
-              اضغط على <strong>«تشغيل الكاميرا الذكية»</strong> ثم وجّه عبوة الدواء أمام العدسة لقراءة الجدول الزمني والتعليمات
+              اضغط على <strong>«تشغيل الكاميرا الذكية»</strong> ثم ارفع علبة الدواء أمام العدسة لتشاهد تحليل الذكاء الاصطناعي وإشعار المرافق الفوري
             </div>
             <div class="scan-frame"></div>
           </div>
 
-          <div class="live-clock-bar">
-            <span>الوقت الحالي:</span>
-            <span id="live-clock">--:-- --</span>
+          <!-- 1. مقياس رؤية الذكاء الاصطناعي الحي (AI Confidence Radar) -->
+          <div class="ai-telemetry">
+            <div class="telemetry-title">
+              <span>مقياس «رؤية الذكاء الاصطناعي» الحي</span>
+              <span id="ai-state-label" style="color: var(--primary);">بانتظار التشغيل</span>
+            </div>
+            <div class="prob-row">
+              <span class="prob-label">دواء الصباح</span>
+              <div class="prob-track"><div class="prob-fill" id="bar-morning"></div></div>
+              <span class="prob-val" id="val-morning">0%</span>
+            </div>
+            <div class="prob-row">
+              <span class="prob-label">دواء الظهر</span>
+              <div class="prob-track"><div class="prob-fill" id="bar-afternoon"></div></div>
+              <span class="prob-val" id="val-afternoon">0%</span>
+            </div>
+            <div class="prob-row">
+              <span class="prob-label">دواء المساء</span>
+              <div class="prob-track"><div class="prob-fill" id="bar-evening"></div></div>
+              <span class="prob-val" id="val-evening">0%</span>
+            </div>
+            <div class="prob-row" style="margin-bottom: 0;">
+              <span class="prob-label" style="color: var(--danger);">إشارة طوارئ</span>
+              <div class="prob-track"><div class="prob-fill" id="bar-help" style="background: var(--danger);"></div></div>
+              <span class="prob-val" id="val-help">0%</span>
+            </div>
           </div>
 
           <div class="btn-group">
             <button class="btn btn-primary" id="start-btn" onclick="initCamera()">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               تشغيل الكاميرا الذكية
             </button>
             <button class="btn btn-outline" id="flip-btn" onclick="flipCamera()" style="display: none;">
@@ -628,81 +864,102 @@
           </div>
         </div>
 
-        <!-- العمود الأيسر: نتائج التشخيص وجدول الجرعات -->
-        <div class="card diagnosis-panel">
-          <div>
+        <!-- العمود الأيسر: التشخيص + بوابة إشعارات المرافق المباشرة -->
+        <div class="right-column-stack">
+          <div class="card">
             <div class="card-header">
               <h2>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 بيانات الدواء والفترات الزمنية
               </h2>
-              <span style="font-size: 0.82rem; color: var(--text-sub);">نموذج الرؤية الحاسوبية نشط</span>
+              <span style="font-size: 0.82rem; color: var(--text-sub);">دقة التعرّف: <strong id="confidence-badge" style="color: var(--primary);">—</strong></span>
             </div>
 
-            <!-- تنبيه التكرار -->
             <div class="alert-box alert-danger" id="double-dose-alert">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span>تنبيه سلامة: تم تسجيل أخذ هذه الجرعة مسبقاً. يُمنع تكرار الجرعة في نفس الفترة.</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>تنبيه سلامة: تم توثيق هذه الجرعة مسبقاً. يُمنع تكرار الدواء في نفس الفترة.</span>
             </div>
 
-            <!-- تنبيه التداخل الزمني -->
-            <div class="alert-box alert-warning" id="interaction-alert">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>ملاحظة طبية: يُفضّل ترك فاصل زمني 15 دقيقة بين هذا الدواء والدواء السابق لضمان الامتصاص.</span>
-            </div>
-
-            <!-- شريط اسم الدواء والتكرار -->
-            <div class="med-banner" id="med-banner">
+            <div class="med-banner">
               <div class="med-banner-info">
                 <h3 id="med-name">بانتظار مسح عبوة الدواء</h3>
-                <p id="med-subtitle">ارفع إحدى عبوات الأدوية المعتمدة أمام الكاميرا</p>
+                <p id="med-subtitle">وجّه إحدى عبوات الأدوية المعتمدة أمام العدسة</p>
               </div>
-              <div class="frequency-badge" id="med-frequency">التكرار اليومي: —</div>
+              <div class="frequency-badge" id="med-frequency">التكرار: —</div>
             </div>
 
-            <!-- شبكة الجرعات والأوقات (من الساعة كذا إلى الساعة كذا) -->
             <div class="doses-grid" id="doses-grid">
               <div class="dose-slot">
                 <div class="dose-slot-title"><span>الجرعة الأولى</span><span>—</span></div>
-                <div class="dose-slot-time">تظهر الفترات الزمنية تلقائياً عند المسح</div>
+                <div class="dose-slot-time">تُعرض الفترات الزمنية بالساعة والدقيقة فور المسح</div>
               </div>
               <div class="dose-slot">
                 <div class="dose-slot-title"><span>الجرعة الثانية</span><span>—</span></div>
-                <div class="dose-slot-time">محددة بالساعة والدقيقة</div>
+                <div class="dose-slot-time">مع تحديد الفترة النشطة حالياً</div>
               </div>
             </div>
 
-            <!-- التعليمات الطبية الصوتية -->
             <div class="instruction-box" id="med-instruction">
-              <strong>التعليمات الإرشادية:</strong> يقوم النظام بالتعرف التلقائي على العبوة، وتحديد عدد الجرعات اليومية وفتراتها الزمنية، مع قراءة التعليمات صوتياً بوضوح تام.
+              <strong>آلية العمل:</strong> يترجم النظام فطرة برّ الوالدين إلى رعاية ذكية؛ يتعرف بصرياً على الدواء، يقرأ التعليمات صوتياً، ويُرسل إشعاراً فورياً للابن أو الابنة بحالة الالتزام.
+            </div>
+
+            <!-- أزرار التفاعل الكبيرة -->
+            <div class="btn-group" id="action-controls" style="display: none;">
+              <button class="btn btn-voice" onclick="speakCurrent()">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                استماع للتعليمات
+              </button>
+              <button class="btn btn-confirm" id="confirm-btn" onclick="confirmDose('ontime')">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                تأكيد الأخذ (في الموعد)
+              </button>
+              <button class="btn btn-late" onclick="confirmDose('late')" title="محاكاة للزوار عند تأخر الجرعة">
+                تأكيد (وقت متأخر)
+              </button>
+              <button class="btn btn-visitor-card" onclick="openVisitorModal()">
+                بطاقة «بصمة برّ»
+              </button>
             </div>
           </div>
 
-          <!-- أزرار التحكم الكبيرة -->
-          <div class="btn-group" id="action-controls" style="display: none;">
-            <button class="btn btn-voice" onclick="speakCurrent()">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              استماع للتعليمات
-            </button>
-            <button class="btn btn-confirm" id="confirm-btn" onclick="confirmDose()">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-              تأكيد أخذ الجرعة
-            </button>
+          <!-- خانة إشعارات المرافق المباشرة (الابن / الابنة / المسؤول) -->
+          <div class="caregiver-feed-card">
+            <div class="caregiver-header">
+              <div class="caregiver-title">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                بوابة إشعارات المرافق (الابن / الابنة / المسؤول)
+              </div>
+              <button class="sim-missed-btn" onclick="simulateMissedDose()">
+                + محاكاة تنبيه «لم يُؤخذ الدواء»
+              </button>
+            </div>
+
+            <div class="notification-stream" id="notification-stream">
+              <div class="notif-item">
+                <div>
+                  <strong>النظام متصل بجوال المسؤول (الابن / منصور)</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-sub); margin-top: 2px;">
+                    بانتظار توثيق الجرعة لإرسال إشعار فوري (في الموعد / متأخر / لم يُؤخذ)
+                  </div>
+                </div>
+                <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">مُفعّل</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- الشاشة 2: السجل الدوائي والالتزام اليومي -->
+    <!-- الشاشة 2: السجل الدوائي وسجل إشعارات المرافق -->
     <section id="view-schedule" class="view-section">
       <div class="card">
         <div class="card-header">
           <h2>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            الجدول الدوائي المعتمد وسجل الالتزام اليومي
+            الجدول الدوائي وحالة الإشعارات المرسلة للمسؤول
           </h2>
           <button class="btn btn-outline" style="padding: 8px 14px; font-size: 0.88rem;" onclick="resetAllDoses()">
-            إعادة ضبط السجل (زائر جديد)
+            تصفير السجل لزائر جديد
           </button>
         </div>
 
@@ -713,8 +970,8 @@
                 <th>اسم الدواء / الفئة</th>
                 <th>التكرار اليومي</th>
                 <th>الفترات الزمنية المعتمدة</th>
-                <th>حالة الجرعة الحالية</th>
-                <th>وقت التوثيق الفعلي</th>
+                <th>حالة الجرعة</th>
+                <th>حالة الإشعار للمسؤول</th>
               </tr>
             </thead>
             <tbody>
@@ -723,21 +980,21 @@
                 <td>مرتان في اليوم</td>
                 <td>الجرعة 1: 07:00 ص – 09:00 ص<br>الجرعة 2: 07:00 م – 09:00 م</td>
                 <td><span class="badge-status badge-wait" id="table-status-morning">بانتظار الأخذ</span></td>
-                <td id="table-time-morning">—</td>
+                <td id="table-notif-morning">—</td>
               </tr>
               <tr>
                 <td><strong>دواء الظهر (مكمل غذائي)</strong></td>
                 <td>مرة واحدة في اليوم</td>
                 <td>الجرعة 1: 01:00 م – 03:00 م (قبل الغداء)</td>
                 <td><span class="badge-status badge-wait" id="table-status-afternoon">بانتظار الأخذ</span></td>
-                <td id="table-time-afternoon">—</td>
+                <td id="table-notif-afternoon">—</td>
               </tr>
               <tr>
                 <td><strong>دواء المساء (مضاد حيوي)</strong></td>
                 <td>4 مرات في اليوم (كل 6 ساعات)</td>
                 <td>ج1: 06:00–08:00 ص | ج2: 12:00–02:00 م<br>ج3: 06:00–08:00 م | ج4: 12:00–02:00 ص</td>
                 <td><span class="badge-status badge-wait" id="table-status-evening">بانتظار الأخذ</span></td>
-                <td id="table-time-evening">—</td>
+                <td id="table-notif-evening">—</td>
               </tr>
             </tbody>
           </table>
@@ -745,16 +1002,16 @@
       </div>
     </section>
 
-    <!-- الشاشة 3: وحدة الاستجابة السريعة والطوارئ -->
+    <!-- الشاشة 3: وحدة الطوارئ -->
     <section id="view-emergency" class="view-section">
       <div class="emergency-grid">
         <div class="sos-trigger-card">
           <h2 style="color: var(--danger); font-size: 1.25rem;">نداء الاستغاثة البصري واليدوي</h2>
-          <p style="color: var(--text-sub); font-size: 0.95rem; margin-top: 6px;">
+          <p style="color: var(--text-sub); font-size: 0.94rem; margin-top: 6px;">
             يُفعّل تلقائياً عند رفع بطاقة الطوارئ أمام الكاميرا أو بالضغط المباشر أدناه
           </p>
           <button class="sos-circle" onclick="triggerSOS()">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <span>طلب مساعدة</span>
           </button>
         </div>
@@ -765,22 +1022,22 @@
           </div>
           <a href="tel:997" class="contact-row">
             <div>
-              <div style="font-size: 1.05rem;">المرافق الأول (الابن / منصور)</div>
-              <div style="font-size: 0.85rem; color: var(--text-sub);">إشعار فوري مع الموقع الجغرافي</div>
+              <div style="font-size: 1.02rem;">المرافق الأول (الابن / منصور)</div>
+              <div style="font-size: 0.84rem; color: var(--text-sub);">يستلم إشعارات الالتزام الدوائي تلقائياً</div>
             </div>
             <span style="color: var(--primary); font-weight: 700;">اتصال مباشر ←</span>
           </a>
           <a href="tel:937" class="contact-row">
             <div>
-              <div style="font-size: 1.05rem;">مركز الاستشارات الطبية (937)</div>
-              <div style="font-size: 0.85rem; color: var(--text-sub);">وزارة الصحة — على مدار الساعة</div>
+              <div style="font-size: 1.02rem;">مركز الاستشارات الطبية (937)</div>
+              <div style="font-size: 0.84rem; color: var(--text-sub);">وزارة الصحة — على مدار الساعة</div>
             </div>
             <span style="color: var(--secondary); font-weight: 700;">937 ←</span>
           </a>
           <a href="tel:997" class="contact-row">
             <div>
-              <div style="font-size: 1.05rem;">الهلال الأحمر السعودي (997)</div>
-              <div style="font-size: 0.85rem; color: var(--text-sub);">حالات الطوارئ الإسعافية</div>
+              <div style="font-size: 1.02rem;">الهلال الأحمر السعودي (997)</div>
+              <div style="font-size: 0.84rem; color: var(--text-sub);">حالات الطوارئ الإسعافية</div>
             </div>
             <span style="color: var(--danger); font-weight: 700;">997 ←</span>
           </a>
@@ -789,14 +1046,40 @@
     </section>
   </main>
 
-  <!-- نافذة الطوارئ المنبثقة -->
+  <!-- 2. نافذة بطاقة «بصمة البرّ» الرقمية للزائر -->
+  <div class="modal-backdrop" id="visitor-modal">
+    <div class="visitor-certificate">
+      <div class="cert-header">
+        <h3 style="font-size: 1.22rem; font-weight: 700;">بطاقة «بصمة برّ» التذكارية للزائر</h3>
+        <p style="font-size: 0.84rem; opacity: 0.9;">معرض: الذكاء الطبيعي يقودنا إلى الذكاء الاصطناعي</p>
+      </div>
+      <div class="cert-body">
+        <input type="text" class="cert-input" id="visitor-name-input" placeholder="اكتب اسمك هنا..." oninput="updateCertPreview()" />
+        <input type="text" class="cert-input" id="visitor-wish-input" placeholder="اكتب دعوة أو رسالة اطمئنان لوالديك..." oninput="updateCertPreview()" />
+
+        <div class="cert-preview-box">
+          <div style="font-size: 0.84rem; color: var(--primary-dark); font-weight: 700;">توثيق تجربة الفحص الذكي</div>
+          <div id="cert-display-name" style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin: 4px 0;">زائر ركن عين البرّ</div>
+          <div id="cert-display-wish" style="font-size: 0.95rem; color: var(--text-main);">«اللهم احفظ والدينا ومتعهم بالصحة والعافية»</div>
+          <div id="cert-display-meta" style="font-size: 0.8rem; color: var(--text-sub); margin-top: 8px;">تم الفحص بنجاح عبر الرؤية الحاسوبية</div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="speakVisitorWish()">استماع للدعوة</button>
+          <button class="btn btn-outline" onclick="closeVisitorModal()">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الطوارئ -->
   <div class="sos-modal" id="sos-modal">
-    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" style="margin-bottom: 14px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    <h1 style="font-size: 2rem; font-weight: 700;">تم تفعيل نداء الطوارئ العاجل</h1>
-    <p style="font-size: 1.15rem; max-width: 520px; margin: 14px 0 24px; line-height: 1.7; opacity: 0.95;">
-      تم إرسال تنبيه عاجل إلى المرافق الصحي والعائلة مع إحداثيات الموقع الحالية. يرجى البقاء في مكان آمن.
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" style="margin-bottom: 12px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <h1 style="font-size: 1.9rem; font-weight: 700;">تم تفعيل نداء الطوارئ العاجل</h1>
+    <p style="font-size: 1.1rem; max-width: 500px; margin: 12px 0 22px; line-height: 1.7;">
+      تم إرسال تنبيه عاجل إلى المرافق الصحي والعائلة مع إحداثيات الموقع الحالية.
     </p>
-    <button class="btn" style="background: #FFFFFF; color: var(--danger); padding: 14px 32px; font-size: 1.1rem;" onclick="closeSOS()">
+    <button class="btn" style="background: #FFFFFF; color: var(--danger); padding: 13px 28px; font-size: 1.05rem;" onclick="closeSOS()">
       إلغاء التنبيه والعودة للنظام
     </button>
   </div>
@@ -804,15 +1087,15 @@
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-bar">
     <button class="tab-btn active" id="tab-scanner" onclick="switchView('scanner')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      <span>الفاحص الذكي</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>الفاحص الذكي وإشعارات المرافق</span>
     </button>
     <button class="tab-btn" id="tab-schedule" onclick="switchView('schedule')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>سجل الجرعات والالتزام</span>
     </button>
     <button class="tab-btn danger-tab" id="tab-emergency" onclick="switchView('emergency')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <span>وحدة الطوارئ</span>
     </button>
   </nav>
@@ -824,19 +1107,21 @@
     let isRunning = false;
     let facingMode = "environment";
     let currentKey = null;
+    let currentAccuracy = 95;
     let lastSpokenKey = "";
-    let lastConfirmedTimestamp = null;
     let sosLock = false;
+    let seniorSimActive = false;
+    let firstNotificationCleared = false;
 
     const doseRegistry = {
-      morning: { taken: false, time: "" },
-      afternoon: { taken: false, time: "" },
-      evening: { taken: false, time: "" }
+      morning: { taken: false, status: "wait", time: "" },
+      afternoon: { taken: false, status: "wait", time: "" },
+      evening: { taken: false, status: "wait", time: "" }
     };
 
-    // قاعدة البيانات الدوائية بالفترات الزمنية الدقيقة
     const medications = {
       morning: {
+        shortName: "دواء الصباح",
         name: "دواء الصباح — مسكن وخافض للحرارة",
         subtitle: "الجرعة المقررة: قرص واحد بعد الوجبة",
         frequency: "مرتان في اليوم",
@@ -848,6 +1133,7 @@
         speech: "تم التعرف على دواء الصباح. يُؤخذ مرتين في اليوم. الجرعة الأولى من الساعة السابعة إلى التاسعة صباحاً، والجرعة الثانية من الساعة السابعة إلى التاسعة مساءً."
       },
       afternoon: {
+        shortName: "دواء الظهر",
         name: "دواء الظهر — مكمل الفيتامينات والمعادن",
         subtitle: "الجرعة المقررة: كبسولة واحدة قبل الغداء",
         frequency: "مرة واحدة في اليوم",
@@ -858,6 +1144,7 @@
         speech: "تم التعرف على دواء الظهر. يُؤخذ مرة واحدة في اليوم، من الساعة الواحدة ظهراً إلى الثالثة عصراً قبل وجبة الغداء."
       },
       evening: {
+        shortName: "دواء المساء",
         name: "دواء المساء — المضاد الحيوي العلاجي",
         subtitle: "الجرعة المقررة: قرص واحد كل 6 ساعات بانتظام",
         frequency: "4 مرات في اليوم",
@@ -872,14 +1159,33 @@
       }
     };
 
-    // تحديث الساعة الرقمية الحية
     function updateClock() {
       const now = new Date();
-      const formatted = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('live-clock').innerText = formatted;
+      document.getElementById('live-clock').innerText = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
     setInterval(updateClock, 1000);
     updateClock();
+
+    // 3. تفعيل وضع محاكاة ضعف النظر لكبار السن
+    function toggleSeniorVision() {
+      seniorSimActive = !seniorSimActive;
+      const vp = document.getElementById('camera-viewport');
+      const btn = document.getElementById('sim-btn');
+      const badge = document.getElementById('sim-badge');
+      const txt = document.getElementById('sim-btn-text');
+
+      if (seniorSimActive) {
+        vp.classList.add('senior-blur');
+        btn.classList.add('active-sim');
+        badge.style.display = "block";
+        txt.innerText = "إيقاف محاكاة ضعف النظر";
+      } else {
+        vp.classList.remove('senior-blur');
+        btn.classList.remove('active-sim');
+        badge.style.display = "none";
+        txt.innerText = "محاكاة ضعف النظر لكبار السن";
+      }
+    }
 
     function switchView(viewName) {
       document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
@@ -903,17 +1209,19 @@
         if (webcam) await webcam.stop();
 
         const flip = (facingMode === "user");
-        webcam = new tmImage.Webcam(380, 270, flip);
+        webcam = new tmImage.Webcam(365, 220, flip);
         await webcam.setup({ facingMode: facingMode });
         await webcam.play();
 
         const viewport = document.getElementById('camera-viewport');
+        const simBadge = document.getElementById('sim-badge');
         viewport.innerHTML = '<div class="scan-frame"></div>';
+        viewport.appendChild(simBadge);
         viewport.prepend(webcam.canvas);
 
         document.getElementById('flip-btn').style.display = "inline-flex";
         startBtn.innerText = "الكاميرا نشطة";
-        stateLabel.innerText = "● متصل بالذكاء الاصطناعي";
+        stateLabel.innerText = "● تحليل حي نشط";
         isRunning = true;
         window.requestAnimationFrame(loop);
       } catch (e) {
@@ -941,13 +1249,25 @@
       let topClass = "";
 
       for (let i = 0; i < maxPredictions; i++) {
+        const cls = predictions[i].className.trim().toLowerCase();
+        const pct = Math.round(predictions[i].probability * 100);
+
+        // تحديث رادار الذكاء الاصطناعي الحي
+        const bar = document.getElementById('bar-' + cls);
+        const val = document.getElementById('val-' + cls);
+        if (bar && val) {
+          bar.style.width = pct + "%";
+          val.innerText = pct + "%";
+        }
+
         if (predictions[i].probability > topProb) {
           topProb = predictions[i].probability;
-          topClass = predictions[i].className.trim().toLowerCase();
+          topClass = cls;
         }
       }
 
       if (topProb >= 0.85) {
+        currentAccuracy = Math.round(topProb * 100);
         if (topClass === "help" && !sosLock) {
           triggerSOS();
           return;
@@ -965,30 +1285,27 @@
       document.getElementById('med-name').innerText = med.name;
       document.getElementById('med-subtitle').innerText = med.subtitle;
       document.getElementById('med-frequency').innerText = "التكرار: " + med.frequency;
+      document.getElementById('confidence-badge').innerText = currentAccuracy + "%";
       document.getElementById('med-instruction').innerHTML = "<strong>التعليمات الإرشادية:</strong> " + med.instruction;
       document.getElementById('action-controls').style.display = "flex";
 
-      // بناء بطاقات الفترات الزمنية
       const grid = document.getElementById('doses-grid');
       grid.innerHTML = med.slots.map(slot => `
         <div class="dose-slot ${slot.active ? 'active-slot' : ''}">
           <div class="dose-slot-title">
             <span>${slot.label}</span>
-            ${slot.active ? '<span style="color:#059669; font-size:0.8rem;">الفترة الحالية</span>' : ''}
+            ${slot.active ? '<span style="color:#059669; font-size:0.78rem;">الفترة الحالية</span>' : ''}
           </div>
           <div class="dose-slot-time">${slot.range}</div>
         </div>
       `).join('');
 
-      // فحص التكرار وفحص الفاصل الزمني
       const doubleAlert = document.getElementById('double-dose-alert');
-      const interAlert = document.getElementById('interaction-alert');
       const confirmBtn = document.getElementById('confirm-btn');
 
       if (doseRegistry[key].taken) {
         doubleAlert.style.display = "flex";
-        interAlert.style.display = "none";
-        confirmBtn.innerText = "تم التوثيق مسبقاً (" + doseRegistry[key].time + ")";
+        confirmBtn.innerText = "تم التوثيق (" + doseRegistry[key].time + ")";
         confirmBtn.classList.add("completed");
 
         if (lastSpokenKey !== key + "_dup") {
@@ -997,15 +1314,8 @@
         }
       } else {
         doubleAlert.style.display = "none";
-        confirmBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> تأكيد أخذ الجرعة';
+        confirmBtn.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> تأكيد الأخذ (في الموعد)';
         confirmBtn.classList.remove("completed");
-
-        // إظهار تنبيه الفاصل الزمني إذا أُخذ دواء آخر للتو
-        if (lastConfirmedTimestamp && (Date.now() - lastConfirmedTimestamp < 900000)) {
-          interAlert.style.display = "flex";
-        } else {
-          interAlert.style.display = "none";
-        }
 
         if (lastSpokenKey !== key) {
           speakText(med.speech);
@@ -1014,37 +1324,119 @@
       }
     }
 
-    function confirmDose() {
-      if (!currentKey || doseRegistry[currentKey].taken) return;
-
+    // تأكيد أخذ الجرعة وإرسال إشعار فوري للمسؤول (في الموعد أو متأخر)
+    function confirmDose(timingType) {
+      if (!currentKey) return;
+      const med = medications[currentKey];
       const nowStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-      doseRegistry[currentKey] = { taken: true, time: nowStr };
-      lastConfirmedTimestamp = Date.now();
 
-      // تحديث جدول السجل
+      doseRegistry[currentKey] = { taken: true, status: timingType, time: nowStr };
+
       const statusCell = document.getElementById('table-status-' + currentKey);
-      const timeCell = document.getElementById('table-time-' + currentKey);
-      if (statusCell && timeCell) {
-        statusCell.innerText = "تم التوثيق";
-        statusCell.className = "badge-status badge-done";
-        timeCell.innerText = nowStr + " (فحص ذكي)";
+      const notifCell = document.getElementById('table-notif-' + currentKey);
+
+      if (timingType === 'ontime') {
+        statusCell.innerText = "تم الأخذ في الموعد";
+        statusCell.className = "badge-status badge-ontime";
+        notifCell.innerText = "أُرسل إشعار اطمئنان للمسؤول (" + nowStr + ")";
+        pushCaregiverNotification(
+          "ontime",
+          "إشعار اطمئنان للمرافق (الابن / الابنة):",
+          `تم أخذ (${med.shortName}) في الموعد المحدد الساعة ${nowStr}.`,
+          `تطبيق عين البرّ: نطمئنكم بأن الوالد قد تناول (${med.shortName}) في موعده المحدد الساعة ${nowStr}.`
+        );
+        speakText("تم توثيق الجرعة في الموعد وإرسال رسالة اطمئنان للمسؤول.");
+      } else {
+        statusCell.innerText = "أُخذ في وقت متأخر";
+        statusCell.className = "badge-status badge-late";
+        notifCell.innerText = "أُرسل تنبيه تأخير للمسؤول (" + nowStr + ")";
+        pushCaregiverNotification(
+          "late",
+          "تنبيه للمرافق (تأخر في الموعد):",
+          `تم أخذ (${med.shortName}) في وقت متأخر الساعة ${nowStr}.`,
+          `تطبيق عين البرّ: تنبيه بخصوص الوالد، تم تناول (${med.shortName}) في وقت متأخر عن الموعد الساعة ${nowStr}.`
+        );
+        speakText("تم تسجيل الجرعة وإشعار المسؤول بتناول الدواء في وقت متأخر.");
       }
 
-      speakText("تم توثيق أخذ الجرعة بنجاح في السجل الصحي.");
       renderMedication(currentKey);
+    }
+
+    // محاكاة تنبيه عدم أخذ الدواء وتجاوز الموعد للزوار
+    function simulateMissedDose() {
+      const targetKey = currentKey || "morning";
+      const med = medications[targetKey];
+      const nowStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+
+      const statusCell = document.getElementById('table-status-' + targetKey);
+      const notifCell = document.getElementById('table-notif-' + targetKey);
+      statusCell.innerText = "لم يُؤخذ (تجاوز الموعد)";
+      statusCell.className = "badge-status badge-missed";
+      notifCell.innerText = "أُرسل تنبيه عدم أخذ للمسؤول (" + nowStr + ")";
+
+      pushCaregiverNotification(
+        "missed",
+        "تنبيه عاجل للمرافق (لم يُؤخذ الدواء):",
+        `لم يتناول المستفيد (${med.shortName}) وتجاوز الفترة المحددة (${nowStr}).`,
+        `تنبيه عاجل من تطبيق عين البرّ: الوالد لم يتناول (${med.shortName}) حتى الآن وتجاوز الموعد المحدد.`
+      );
+      speakText("تنبيه للمرافق. لم يتم أخذ الدواء وتجاوز الموعد المحدد.");
+    }
+
+    // إضافة الإشعار الحي إلى بوابة المرافق مع رابط إرسال واتساب
+    function pushCaregiverNotification(type, title, body, waMessage) {
+      const stream = document.getElementById('notification-stream');
+      if (!firstNotificationCleared) {
+        stream.innerHTML = "";
+        firstNotificationCleared = true;
+      }
+
+      const waUrl = "https://wa.me/?text=" + encodeURIComponent(waMessage);
+      const item = document.createElement('div');
+      item.className = "notif-item " + type;
+      item.innerHTML = `
+        <div>
+          <strong>${title}</strong>
+          <div style="font-size: 0.82rem; margin-top: 2px;">${body}</div>
+        </div>
+        <a href="${waUrl}" target="_blank" class="whatsapp-send-link">إرسال عبر واتساب</a>
+      `;
+      stream.prepend(item);
+    }
+
+    // 2. بطاقة «بصمة البرّ» الرقمية للزائر
+    function openVisitorModal() {
+      const nowStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      const medLabel = currentKey ? medications[currentKey].shortName : "فحص دوائي ذكي";
+      document.getElementById('cert-display-meta').innerText = `نوع الفحص: ${medLabel} | دقة الذكاء الاصطناعي: ${currentAccuracy}% | الساعة ${nowStr}`;
+      document.getElementById('visitor-modal').classList.add('active');
+    }
+
+    function closeVisitorModal() {
+      document.getElementById('visitor-modal').classList.remove('active');
+    }
+
+    function updateCertPreview() {
+      const nameVal = document.getElementById('visitor-name-input').value.trim();
+      const wishVal = document.getElementById('visitor-wish-input').value.trim();
+      document.getElementById('cert-display-name').innerText = nameVal || "زائر ركن عين البرّ";
+      document.getElementById('cert-display-wish').innerText = wishVal ? `«${wishVal}»` : "«اللهم احفظ والدينا ومتعهم بالصحة والعافية»";
+    }
+
+    function speakVisitorWish() {
+      const wishText = document.getElementById('cert-display-wish').innerText;
+      speakText(wishText);
     }
 
     function resetAllDoses() {
       ['morning', 'afternoon', 'evening'].forEach(k => {
-        doseRegistry[k] = { taken: false, time: "" };
+        doseRegistry[k] = { taken: false, status: "wait", time: "" };
         document.getElementById('table-status-' + k).innerText = "بانتظار الأخذ";
         document.getElementById('table-status-' + k).className = "badge-status badge-wait";
-        document.getElementById('table-time-' + k).innerText = "—";
+        document.getElementById('table-notif-' + k).innerText = "—";
       });
       lastSpokenKey = "";
-      lastConfirmedTimestamp = null;
       document.getElementById('double-dose-alert').style.display = "none";
-      document.getElementById('interaction-alert').style.display = "none";
       if (currentKey) renderMedication(currentKey);
       alert("تمت إعادة ضبط السجل الصحي بنجاح.");
     }
